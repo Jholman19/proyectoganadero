@@ -1,0 +1,1571 @@
+﻿<mah:MetroWindow x:Class="JSGanadero.App.MainWindow"
+                xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+                Title="Hacienda Sinaí"
+                Height="700"
+                Width="1200"
+                WindowStartupLocation="CenterScreen">
+
+    <mah:MetroWindow.Resources>
+        <!-- Ocultar los headers del TabControl -->
+        <Style TargetType="{x:Type TabControl}" x:Key="HiddenHeaderTabControl">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TabControl}">
+                        <Grid>
+                            <ContentPresenter ContentSource="SelectedContent" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </mah:MetroWindow.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{StaticResource SidebarBackground}">
+            <DockPanel LastChildFill="True">
+
+                <StackPanel DockPanel.Dock="Top" Margin="16,18,16,12">
+                    <Image Source="/Assets/Images/logo.png"
+                           Height="90"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,12"/>
+
+                    <TextBlock Text="Hacienda Sinaí"
+                            Foreground="{StaticResource PrimaryGold}"
+                            FontSize="22"
+                            FontWeight="Bold"
+                            HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Sistema ganadero 100%"
+                            Foreground="#D0D0D0"
+                            FontSize="13"
+                            HorizontalAlignment="Center"
+                            Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Top" Margin="10,12,10,12">
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoDashboardClick"
+                            Content="📊 Dashboard"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoGanadoClick"
+                            Content="🐄 Ganado"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoFincasClick"
+                            Content="🏞️ Fincas"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoLotesClick"
+                            Content="🌾 Lotes/Potreros"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoEventosClick"
+                            Content="📅 Eventos"/>
+
+                    <Separator Background="#1A2D42" Margin="0,12,0,8"/>
+                    <TextBlock Text="PRODUCCIÓN" 
+                              Foreground="#888" 
+                              FontSize="11" 
+                              FontWeight="Bold" 
+                              Margin="14,0,0,8"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoLecheraClick"
+                            Content="🥛 Lechera"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoCarneClick"
+                            Content="🥩 Carne"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Click="OnGoLevanteClick"
+                            Content="🐄 Levante"/>
+
+                    <Button Style="{StaticResource SidebarButtonStyle}"
+                            Foreground="{StaticResource PrimaryGold}"
+                            HorizontalContentAlignment="Left"
+                            Padding="14,12"
+                            Margin="0,8,0,0"
+                            Click="OnGoConfiguracionClick"
+                            Content="⚙️ Configuración"
+                            FontWeight="SemiBold"/>
+
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="16,10,16,18">
+                    <Separator Background="#1A2D42"/>
+                    <TextBlock x:Name="SidebarLicenseStatusTextBlock"
+                        Text="Licencia: cargando..."
+                            Foreground="#D0D0D0"
+                            FontSize="12"
+                            Margin="0,10,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Content -->
+        <Grid Grid.Column="1" Background="{StaticResource ContentBackground}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" CornerRadius="12" Background="White" Padding="24" Margin="0,0,0,16" BorderBrush="#FFD700" BorderThickness="2">
+                    <StackPanel>
+                        <TextBlock Text="Bienvenido a Hacienda Sinaí"
+                                  FontSize="32"
+                                  FontWeight="Bold"
+                                  Foreground="#000000"
+                                  HorizontalAlignment="Center"/>
+
+                        <TextBlock Text="Sistema ganadero 100%: vacas, toros, novillas y cualquier tipo de ganado en una sola plataforma offline."
+                                  Margin="0,12,0,0"
+                                  FontSize="16"
+                                  Foreground="#666"
+                                  HorizontalAlignment="Center"
+                                  TextAlignment="Center"/>
+
+                        <Grid Margin="0,20,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Background="#FFD700" CornerRadius="10" Padding="16" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Animales" FontSize="14" Foreground="#333" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DashboardAnimalsTextBlock" Text="0" FontSize="32" FontWeight="Bold" Foreground="#000" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="1" Background="#F0F0F0" CornerRadius="10" Padding="16" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Fincas" FontSize="14" Foreground="#666" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DashboardFarmsTextBlock" Text="0" FontSize="32" FontWeight="Bold" Foreground="#111" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Background="#F0F0F0" CornerRadius="10" Padding="16" Margin="0,0,8,0">
+                                <StackPanel>
+                                    <TextBlock Text="Eventos (7 días)" FontSize="14" Foreground="#666" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DashboardRecentEventsTextBlock" Text="0" FontSize="32" FontWeight="Bold" Foreground="#111" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="3" Background="#F0F0F0" CornerRadius="10" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="Licencia" FontSize="14" Foreground="#666" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="DashboardLicenseTextBlock" Text="-" FontSize="24" FontWeight="Bold" Foreground="#111" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" CornerRadius="10" Background="White" Padding="18">
+                    <TabControl x:Name="MainTabControl" Style="{StaticResource HiddenHeaderTabControl}">
+                        <TabItem Header="Configuracion">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Seccion Licencia -->
+                                <TextBlock Grid.Row="0"
+                                          Text="Licencia y Renovacion"
+                                          FontSize="20"
+                                          FontWeight="SemiBold"
+                                          Foreground="#111"/>
+
+                                <TextBlock Grid.Row="1"
+                                          x:Name="LicenseSummaryTextBlock"
+                                          Text="Estado: sin datos"
+                                          Margin="0,10,0,0"
+                                          FontSize="14"
+                                          Foreground="#444"/>
+
+                                <TextBlock Grid.Row="2"
+                                          x:Name="LicenseDetailTextBlock"
+                                          Text="No se ha cargado informacion de licencia."
+                                          Margin="0,4,0,0"
+                                          FontSize="13"
+                                          Foreground="#666"/>
+
+                                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
+                                    <Button Content="Cargar licencia (.json/.lic)"
+                                            Click="OnLoadLicenseClick"
+                                            Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                            Background="#FFD700"
+                                            Foreground="#000000"
+                                            Padding="14,10"
+                                            Margin="0,0,10,0"/>
+
+                                    <Button Content="Refrescar estado"
+                                            Click="OnRefreshLicenseClick"
+                                            Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                            Padding="14,10"/>
+                                </StackPanel>
+
+                                <TextBlock Grid.Row="4"
+                                          Margin="0,14,0,0"
+                                          Foreground="#666"
+                                          FontSize="12"
+                                          Text="Renovacion offline: selecciona el archivo de licencia entregado por soporte y el sistema lo valida de forma local."/>
+
+                                <!-- Separador -->
+                                <Separator Grid.Row="5" Margin="0,24,0,24"/>
+
+                                <!-- Seccion Backup/Restore -->
+                                <TextBlock Grid.Row="6"
+                                          Text="Respaldo y Restauracion"
+                                          FontSize="20"
+                                          FontWeight="SemiBold"
+                                          Foreground="#111"/>
+
+                                <TextBlock Grid.Row="7"
+                                          Margin="0,10,0,0"
+                                          FontSize="13"
+                                          Foreground="#666"
+                                          Text="Crea respaldos completos (base de datos + licencia) o restaura desde un archivo de respaldo."/>
+
+                                <StackPanel Grid.Row="8" Orientation="Horizontal" Margin="0,16,0,0">
+                                    <Button Content="Crear Respaldo (ZIP)"
+                                            Click="OnCreateBackupClick"
+                                            Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                            Background="#4CAF50"
+                                            Foreground="#FFFFFF"
+                                            Padding="14,10"
+                                            Margin="0,0,10,0"/>
+
+                                    <Button Content="Restaurar desde Respaldo"
+                                            Click="OnRestoreBackupClick"
+                                            Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                            Background="#FF9800"
+                                            Foreground="#FFFFFF"
+                                            Padding="14,10"/>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Fincas">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="🏞️ Gestión de Fincas"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Administra tus fincas y propiedades"
+                                              Margin="0,6,0,0"
+                                              FontSize="12"
+                                              Foreground="#666"/>
+
+                                    <Border Background="#F5F5F5" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="📋 MIS FINCAS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#111"
+                                                      Margin="0,0,0,10"/>
+
+                                            <ListBox x:Name="FarmsListBox"
+                                                     Height="420"
+                                                     DisplayMemberPath="Name"
+                                                     SelectionChanged="OnFarmSelectionChanged"
+                                                     Background="White"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <Border Grid.Column="1" Background="#FAFAFA" CornerRadius="10" Padding="16" Margin="16,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="📝 FORMULARIO DE FINCA"
+                                                  FontSize="16"
+                                                  FontWeight="Bold"
+                                                  Foreground="#111"
+                                                  Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="DATOS DE LA FINCA" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <TextBlock Text="Nombre de la Finca" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="FarmNameTextBox" Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="Ubicación" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="FarmLocationTextBox" Margin="0,0,0,16"/>
+
+                                        <Separator Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="ACCIONES" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <Button Content="➕ CREAR FINCA"
+                                                Margin="0,0,0,8"
+                                                Click="OnCreateFarmClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#FFD700"
+                                                Foreground="#000000"
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Padding="12,10"/>
+
+                                        <Button Content="✏️ Actualizar"
+                                                Margin="0,0,0,6"
+                                                Click="OnUpdateFarmClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#4CAF50"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🗑️ Eliminar"
+                                                Margin="0,0,0,6"
+                                                Click="OnDeleteFarmClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#F44336"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🔄 Limpiar Formulario"
+                                                Margin="0,0,0,0"
+                                                Click="OnClearFarmFormClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Padding="10,8"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Lotes/Potreros">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="🌾 Gestión de Lotes/Potreros"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Organiza tus lotes y potreros por finca"
+                                              Margin="0,6,0,0"
+                                              FontSize="12"
+                                              Foreground="#666"/>
+
+                                    <Border Background="#F8F8F8" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="📍 SELECCIONAR FINCA"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#FFD700"
+                                                      Margin="0,0,0,8"/>
+
+                                            <TextBlock Text="Finca" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <ComboBox x:Name="HerdFarmComboBox"
+                                                      DisplayMemberPath="Name"
+                                                      SelectionChanged="OnHerdFarmSelectionChanged"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="#F5F5F5" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="📋 LOTES/POTREROS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#111"
+                                                      Margin="0,0,0,10"/>
+
+                                            <ListBox x:Name="HerdGroupsListBox"
+                                                     Height="340"
+                                                     DisplayMemberPath="DisplayName"
+                                                     SelectionChanged="OnHerdGroupSelectionChanged"
+                                                     Background="White"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <Border Grid.Column="1" Background="#FAFAFA" CornerRadius="10" Padding="16" Margin="16,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="📝 FORMULARIO DE LOTE"
+                                                  FontSize="16"
+                                                  FontWeight="Bold"
+                                                  Foreground="#111"
+                                                  Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="DATOS DEL LOTE" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <TextBlock Text="Nombre del Lote" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="HerdNameTextBox" Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="Tipo (ej: potrero, levante, maternidad)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="HerdKindTextBox" Margin="0,0,0,12"/>
+
+                                        <CheckBox x:Name="HerdIsActiveCheckBox"
+                                                  Margin="0,0,0,16"
+                                                  Content="✓ Lote Activo"
+                                                  FontWeight="SemiBold"
+                                                  IsChecked="True"/>
+
+                                        <Separator Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="ACCIONES" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <Button Content="➕ CREAR LOTE"
+                                                Margin="0,0,0,8"
+                                                Click="OnCreateHerdGroupClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#FFD700"
+                                                Foreground="#000000"
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Padding="12,10"/>
+
+                                        <Button Content="✏️ Actualizar"
+                                                Margin="0,0,0,6"
+                                                Click="OnUpdateHerdGroupClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#4CAF50"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🗑️ Eliminar"
+                                                Margin="0,0,0,6"
+                                                Click="OnDeleteHerdGroupClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#F44336"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🔄 Limpiar Formulario"
+                                                Margin="0,0,0,0"
+                                                Click="OnClearHerdFormClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Padding="10,8"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Ganado">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="🐄 Gestión de Ganado"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Guía rápida: crea una Finca → crea un Lote/Potrero → agrega las vacas"
+                                              Margin="0,6,0,0"
+                                              FontSize="12"
+                                              Foreground="#666"
+                                              TextWrapping="Wrap"/>
+
+                                    <!-- Seccion: Selección de Ubicación -->
+                                    <Border Background="#F8F8F8" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="📍 UBICACIÓN"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#FFD700"
+                                                      Margin="0,0,0,8"/>
+
+                                            <TextBlock Text="Finca" Margin="0,6,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <ComboBox x:Name="AnimalFarmComboBox"
+                                                      DisplayMemberPath="Name"
+                                                      SelectionChanged="OnAnimalFarmSelectionChanged"
+                                                      Margin="0,0,0,8"/>
+
+                                            <TextBlock Text="Lote/Potrero" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <ComboBox x:Name="AnimalHerdGroupComboBox"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectionChanged="OnAnimalHerdGroupSelectionChanged"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Seccion: Búsqueda -->
+                                    <Border Background="#F0F8FF" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="🔍 BUSCAR VACAS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#0066CC"
+                                                      Margin="0,0,0,8"/>
+
+                                            <TextBlock Text="Buscar por nombre o tag" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <TextBox x:Name="AnimalSearchTextBox" 
+                                                     TextChanged="OnAnimalSearchTextChanged"
+                                                     Margin="0,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Seccion: Filtros Avanzados -->
+                                    <Border Background="#FFF8F0" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="⚙️ FILTROS AVANZADOS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#FF9800"
+                                                      Margin="0,0,0,8"/>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                                                    <TextBlock Text="Especie" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                    <ComboBox x:Name="AnimalFilterSpeciesComboBox">
+                                                        <ComboBoxItem>todas</ComboBoxItem>
+                                                        <ComboBoxItem>bovino</ComboBoxItem>
+                                                        <ComboBoxItem>caprino</ComboBoxItem>
+                                                        <ComboBoxItem>porcino</ComboBoxItem>
+                                                        <ComboBoxItem>equino</ComboBoxItem>
+                                                        <ComboBoxItem>avicola</ComboBoxItem>
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="Estado" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                    <ComboBox x:Name="AnimalFilterStatusComboBox">
+                                                        <ComboBoxItem>todos</ComboBoxItem>
+                                                        <ComboBoxItem>activo</ComboBoxItem>
+                                                        <ComboBoxItem>vendido</ComboBoxItem>
+                                                        <ComboBoxItem>sacrificado</ComboBoxItem>
+                                                        <ComboBoxItem>en_pausa</ComboBoxItem>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Right">
+                                                <Button Content="Aplicar filtros"
+                                                        Click="OnApplyAnimalFiltersClick"
+                                                        Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                        Background="#FF9800"
+                                                        Foreground="White"
+                                                        Padding="10,6"
+                                                        Margin="0,0,8,0"/>
+
+                                                <Button Content="Limpiar"
+                                                        Click="OnClearAnimalFiltersClick"
+                                                        Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                        Padding="10,6"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Secci贸n: Tarjetas de Vacas -->
+                                    <Border Background="#F5F5F5" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="🐄 MIS VACAS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#111"
+                                                      Margin="0,0,0,10"/>
+
+                                            <ListBox x:Name="AnimalsListBox"
+                                                     Height="280"
+                                                     SelectionChanged="OnAnimalSelectionChanged"
+                                                     BorderThickness="0"
+                                                     Background="Transparent">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="ListBoxItem">
+                                                <Setter Property="Margin" Value="0,0,10,10"/>
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="150" Height="180" CornerRadius="8" Background="#F8F8F8" BorderBrush="#DDDDDD" BorderThickness="1" Padding="8">
+                                                    <Grid>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="*"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+
+                                                        <TextBlock Grid.Row="0"
+                                                                  Text="{Binding CardTitle}"
+                                                                  FontWeight="Bold"
+                                                                  FontSize="13"
+                                                                  Foreground="#111"
+                                                                  HorizontalAlignment="Center"
+                                                                  TextTrimming="CharacterEllipsis"/>
+
+                                                        <!-- Imagen por sexo: F=vaca, M=toro -->
+                                                        <Image Grid.Row="1"
+                                                               Margin="8,6,8,6"
+                                                               Stretch="Uniform"
+                                                               Source="{Binding CardImageSource}"/>
+
+                                                        <TextBlock Grid.Row="2"
+                                                                  Text="{Binding Tag}"
+                                                                  FontSize="11"
+                                                                  Foreground="#666"
+                                                                  HorizontalAlignment="Center"
+                                                                  Margin="0,4,0,0"/>
+
+                                                        <!-- Indicador de eventos pendientes -->
+                                                        <Border Grid.Row="3" 
+                                                                Background="#FF6B6B" 
+                                                                CornerRadius="4" 
+                                                                Padding="4,2" 
+                                                                Margin="0,4,0,0"
+                                                                HorizontalAlignment="Center"
+                                                                Visibility="Collapsed"
+                                                                x:Name="EventIndicator">
+                                                            <TextBlock Text="⚠️ Eventos" 
+                                                                      FontSize="9" 
+                                                                      Foreground="White" 
+                                                                      FontWeight="Bold"/>
+                                                        </Border>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                <Grid Grid.Column="1" Margin="16,0,0,0">
+                                    <!-- Formulario de vaca -->
+                                    <Border Background="#FAFAFA" CornerRadius="10" Padding="16">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <StackPanel>
+                                                <TextBlock Text="📝 FORMULARIO DE VACA"
+                                                          FontSize="16"
+                                                          FontWeight="Bold"
+                                                          Foreground="#111"
+                                                          Margin="0,0,0,12"/>
+
+                                        <!-- Datos Básicos -->
+                                        <TextBlock Text="DATOS PRINCIPALES" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+                                        
+                                        <TextBlock Text="Nombre de la vaca" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalNameTextBox" 
+                                                 KeyDown="OnAnimalFormKeyDown"
+                                                 Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Tag/Arete (requerido)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalTagTextBox" 
+                                                 KeyDown="OnAnimalFormKeyDown"
+                                                 Margin="0,0,0,12"/>
+
+                                        <Separator Margin="0,8,0,12"/>
+
+                                        <!-- Características -->
+                                        <TextBlock Text="CARACTERÍSTICAS" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                                <TextBlock Text="Especie" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                <ComboBox x:Name="AnimalSpeciesComboBox">
+                                                    <ComboBoxItem>bovino</ComboBoxItem>
+                                                    <ComboBoxItem>caprino</ComboBoxItem>
+                                                    <ComboBoxItem>porcino</ComboBoxItem>
+                                                    <ComboBoxItem>equino</ComboBoxItem>
+                                                    <ComboBoxItem>avicola</ComboBoxItem>
+                                                </ComboBox>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                                <TextBlock Text="Sexo" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                <ComboBox x:Name="AnimalSexComboBox">
+                                                    <ComboBoxItem>M</ComboBoxItem>
+                                                    <ComboBoxItem>F</ComboBoxItem>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                                <TextBlock Text="Raza" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                <TextBox x:Name="AnimalBreedTextBox"/>
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                                                <TextBlock Text="Color" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                                <TextBox x:Name="AnimalColorTextBox"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        <TextBlock Text="Fecha Nacimiento" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <DatePicker x:Name="AnimalBirthDatePicker" 
+                                                    Margin="0,0,0,10"
+                                                    FirstDayOfWeek="Monday"/>
+
+                                        <TextBlock Text="Fecha de Ingreso/Compra" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <DatePicker x:Name="AnimalEntryDatePicker" 
+                                                    Margin="0,0,0,10"
+                                                    FirstDayOfWeek="Monday"/>
+
+                                        <TextBlock Text="Origen/Procedencia" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalOriginTextBox"
+                                                 Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Precio de Compra" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalPurchasePriceTextBox"
+                                                 Margin="0,0,0,10"
+                                                 MaxLength="15"/>
+
+                                        <TextBlock Text="RFID (opcional)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalRfidTextBox"
+                                                 Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Estado" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <ComboBox x:Name="AnimalStatusComboBox" Margin="0,0,0,16">
+                                            <ComboBoxItem>activo</ComboBoxItem>
+                                            <ComboBoxItem>vendido</ComboBoxItem>
+                                            <ComboBoxItem>sacrificado</ComboBoxItem>
+                                            <ComboBoxItem>en_pausa</ComboBoxItem>
+                                        </ComboBox>
+
+                                        <TextBlock Text="🐄 TIPO DE PRODUCCIÓN" FontSize="12" FontWeight="Bold" Foreground="#FF9800" Margin="0,0,0,8"/>
+                                        <TextBlock Text="Seleccione el tipo de ganadería" Margin="0,0,0,8" Foreground="#666" FontSize="11"/>
+
+                                        <RadioButton x:Name="ProductionTypeLechera" 
+                                                    Content="🥛 Lechera - Produce leche diariamente" 
+                                                    Margin="0,0,0,6" 
+                                                    Foreground="#1976D2" 
+                                                    FontWeight="Medium"/>
+
+                                        <RadioButton x:Name="ProductionTypeCarne" 
+                                                    Content="🥩 Carne - Se vende por peso/edad" 
+                                                    Margin="0,0,0,6" 
+                                                    Foreground="#D32F2F" 
+                                                    FontWeight="Medium"/>
+
+                                        <RadioButton x:Name="ProductionTypeLevante" 
+                                                    Content="🐄 Levante - En crecimiento/desarrollo" 
+                                                    Margin="0,0,0,6" 
+                                                    Foreground="#388E3C" 
+                                                    FontWeight="Medium"/>
+
+                                        <RadioButton x:Name="ProductionTypeDoble" 
+                                                    Content="♻️ Doble - Lechera y Carne" 
+                                                    Margin="0,0,0,6" 
+                                                    Foreground="#7B1FA2" 
+                                                    FontWeight="Medium"/>
+
+                                        <RadioButton x:Name="ProductionTypeOtro" 
+                                                    Content="❓ Otro - Especificar" 
+                                                    Margin="0,0,0,10" 
+                                                    Foreground="#666" 
+                                                    FontWeight="Medium"/>
+
+                                        <Separator Margin="0,8,0,12"/>
+
+                                        <!-- Salud y Cuidado -->
+                                        <TextBlock Text="💪 SALUD Y CUIDADO" FontSize="13" FontWeight="Bold" Foreground="#2196F3" Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Peso (kg)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalWeightTextBox"
+                                                 Margin="0,0,0,10"
+                                                 MaxLength="10"/>
+
+                                        <CheckBox x:Name="AnimalIsSickCheckBox"
+                                                  Content="¿Enfermo o en tratamiento?"
+                                                  Margin="0,0,0,10"
+                                                  Foreground="#333"
+                                                  FontWeight="SemiBold"/>
+
+                                        <TextBlock Text="Advertencia / Nota" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalWarningTextBox"
+                                                 Margin="0,0,0,10"
+                                                 Height="60"
+                                                 TextWrapping="Wrap"
+                                                 AcceptsReturn="True"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Foreground="#666"/>
+
+                                        <TextBlock Text="Cuidado Especial Requerido" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalSpecialCareTextBox"
+                                                 Margin="0,0,0,10"
+                                                 Height="60"
+                                                 TextWrapping="Wrap"
+                                                 AcceptsReturn="True"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Foreground="#666"/>
+
+                                        <TextBlock Text="Sugerencia / Recomendación" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalSuggestionTextBox"
+                                                 Margin="0,0,0,10"
+                                                 Height="60"
+                                                 TextWrapping="Wrap"
+                                                 AcceptsReturn="True"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Foreground="#666"/>
+
+                                        <Separator Margin="0,8,0,12"/>
+
+                                        <!-- Observaciones Generales -->
+                                        <TextBlock Text="📝 OBSERVACIONES GENERALES" FontSize="13" FontWeight="Bold" Foreground="#607D8B" Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Observaciones" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="AnimalObservationsTextBox"
+                                                 Margin="0,0,0,16"
+                                                 Height="80"
+                                                 TextWrapping="Wrap"
+                                                 AcceptsReturn="True"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Foreground="#666"/>
+
+                                        <Separator Margin="0,0,0,12"/>
+
+                                        <!-- Botones de Acción -->
+                                        <TextBlock Text="ACCIONES" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <Button x:Name="CreateAnimalButton"
+                                                Content="➕ AGREGAR VACA"
+                                                Margin="0,0,0,8"
+                                                Click="OnCreateAnimalClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#FFD700"
+                                                Foreground="#000000"
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Padding="12,10"/>
+
+                                        <Button Content="✏️ Actualizar"
+                                                Margin="0,0,0,6"
+                                                Click="OnUpdateAnimalClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#4CAF50"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🗑️ Eliminar"
+                                                Margin="0,0,0,6"
+                                                Click="OnDeleteAnimalClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#F44336"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="� Ver Historial Completo"
+                                                Margin="0,0,0,6"
+                                                Click="OnViewAnimalHistoryClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#2196F3"
+                                                Foreground="White"
+                                                Padding="10,8"
+                                                FontWeight="SemiBold"/>
+
+                                        <Button Content="�🔄 Limpiar Formulario"
+                                                Margin="0,0,0,0"
+                                                Click="OnClearAnimalFormClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Padding="10,8"/>
+                                            </StackPanel>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Eventos">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="📅 Gestión de Eventos"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Registra eventos de sanidad, reproducción, movimientos y más"
+                                              Margin="0,6,0,0"
+                                              FontSize="12"
+                                              Foreground="#666"/>
+
+                                    <!-- Sección: Filtros de Eventos -->
+                                    <Border Background="#F8F8F8" CornerRadius="8" Padding="12" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="🎯 ALCANCE DEL EVENTO"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#FFD700"
+                                                      Margin="0,0,0,8"/>
+
+                                            <TextBlock Text="Finca" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <ComboBox x:Name="EventFarmComboBox"
+                                                      DisplayMemberPath="Name"
+                                                      SelectionChanged="OnEventFarmSelectionChanged"
+                                                      Margin="0,0,0,10"/>
+
+                                            <TextBlock Text="Alcance" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                            <ComboBox x:Name="EventScopeComboBox"
+                                                      SelectionChanged="OnEventScopeSelectionChanged"
+                                                      Margin="0,0,0,10">
+                                                <ComboBoxItem>Finca completa</ComboBoxItem>
+                                                <ComboBoxItem>Lote especifico</ComboBoxItem>
+                                                <ComboBoxItem>Animal especifico</ComboBoxItem>
+                                            </ComboBox>
+
+                                            <TextBlock x:Name="EventHerdGroupLabel" 
+                                                       Text="Lote/Potrero" 
+                                                       Margin="0,0,0,4" 
+                                                       Foreground="#333" 
+                                                       FontWeight="SemiBold"
+                                                       Visibility="Collapsed"/>
+                                            <ComboBox x:Name="EventHerdGroupComboBox"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectionChanged="OnEventHerdGroupSelectionChanged"
+                                                      Margin="0,0,0,10"
+                                                      Visibility="Collapsed"/>
+
+                                            <TextBlock x:Name="EventAnimalLabel" 
+                                                       Text="Animal" 
+                                                       Margin="0,0,0,4" 
+                                                       Foreground="#333" 
+                                                       FontWeight="SemiBold"
+                                                       Visibility="Collapsed"/>
+                                            <ComboBox x:Name="EventAnimalComboBox"
+                                                      DisplayMemberPath="DisplayName"
+                                                      SelectionChanged="OnEventAnimalSelectionChanged"
+                                                      Visibility="Collapsed"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="#F5F5F5" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="📋 HISTORIAL DE EVENTOS"
+                                                      FontSize="14"
+                                                      FontWeight="Bold"
+                                                      Foreground="#111"
+                                                      Margin="0,0,0,10"/>
+
+                                            <ListBox x:Name="EventsListBox"
+                                                     Height="260"
+                                                     DisplayMemberPath="DisplayName"
+                                                     SelectionChanged="OnEventSelectionChanged"
+                                                     Background="White"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <Border Grid.Column="1" Background="#FAFAFA" CornerRadius="10" Padding="16" Margin="16,0,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="📝 FORMULARIO DE EVENTO"
+                                                  FontSize="16"
+                                                  FontWeight="Bold"
+                                                  Foreground="#111"
+                                                  Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="DATOS DEL EVENTO" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <TextBlock Text="Tipo de Evento" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <ComboBox x:Name="EventTypeComboBox" Margin="0,0,0,10">
+                                            <ComboBoxItem>SANIDAD</ComboBoxItem>
+                                            <ComboBoxItem>REPRO</ComboBoxItem>
+                                            <ComboBoxItem>MOVIMIENTO</ComboBoxItem>
+                                            <ComboBoxItem>PESO</ComboBoxItem>
+                                            <ComboBoxItem>COMPRA</ComboBoxItem>
+                                            <ComboBoxItem>VENTA</ComboBoxItem>
+                                            <ComboBoxItem>MUERTE</ComboBoxItem>
+                                            <ComboBoxItem>OTRO</ComboBoxItem>
+                                        </ComboBox>
+
+                                        <TextBlock Text="Subtipo (ej: vacuna, preñez, parto)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="EventSubtypeTextBox" 
+                                                 Margin="0,0,0,10"/>
+
+                                        <TextBlock Text="Fecha del Evento" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <DatePicker x:Name="EventDatePicker" 
+                                                    Margin="0,0,0,10"
+                                                    FirstDayOfWeek="Monday"/>
+
+                                        <TextBlock Text="Nota (opcional)" Margin="0,0,0,4" Foreground="#333" FontWeight="SemiBold"/>
+                                        <TextBox x:Name="EventNoteTextBox" 
+                                                 Height="80" 
+                                                 TextWrapping="Wrap" 
+                                                 AcceptsReturn="True"
+                                                 VerticalScrollBarVisibility="Auto"
+                                                 Margin="0,0,0,12"/>
+
+                                        <Separator Margin="0,0,0,12"/>
+
+                                        <TextBlock Text="ACCIONES" 
+                                                  FontSize="12" 
+                                                  FontWeight="Bold" 
+                                                  Foreground="#666" 
+                                                  Margin="0,0,0,8"/>
+
+                                        <Button Content="➕ CREAR EVENTO"
+                                                Margin="0,0,0,8"
+                                                Click="OnCreateEventClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#FFD700"
+                                                Foreground="#000000"
+                                                FontSize="15"
+                                                FontWeight="Bold"
+                                                Padding="12,10"/>
+
+                                        <Button Content="✏️ Actualizar"
+                                                Margin="0,0,0,6"
+                                                Click="OnUpdateEventClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#4CAF50"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🗑️ Eliminar"
+                                                Margin="0,0,0,6"
+                                                Click="OnDeleteEventClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#F44336"
+                                                Foreground="White"
+                                                Padding="10,8"/>
+
+                                        <Button Content="🔄 Limpiar Formulario"
+                                                Margin="0,0,0,0"
+                                                Click="OnClearEventFormClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Padding="10,8"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Timeline">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Timeline por Animal"
+                                              FontSize="18"
+                                              FontWeight="SemiBold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Finca" Margin="0,10,0,4" Foreground="#333"/>
+                                    <ComboBox x:Name="TimelineFarmComboBox"
+                                              DisplayMemberPath="Name"
+                                              SelectionChanged="OnTimelineFarmSelectionChanged"/>
+
+                                    <TextBlock Text="Animal" Margin="0,10,0,4" Foreground="#333"/>
+                                    <ComboBox x:Name="TimelineAnimalComboBox"
+                                              DisplayMemberPath="DisplayName"
+                                              SelectionChanged="OnTimelineAnimalSelectionChanged"/>
+
+                                    <TextBlock Text="Historial de eventos (mas reciente primero)" Margin="0,10,0,4" Foreground="#333"/>
+                                    <ListBox x:Name="TimelineEventsListBox"
+                                             Height="340"
+                                             DisplayMemberPath="DisplayName"
+                                             SelectionChanged="OnTimelineEventSelectionChanged"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                    <TextBlock Text="Detalle"
+                                              FontSize="18"
+                                              FontWeight="SemiBold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock x:Name="TimelineSummaryTextBlock"
+                                              Margin="0,12,0,0"
+                                              Foreground="#333"
+                                              Text="Seleccione un animal para ver su linea de tiempo."/>
+
+                                    <TextBox x:Name="TimelineDetailTextBox"
+                                             Margin="0,12,0,0"
+                                             Height="260"
+                                             IsReadOnly="True"
+                                             TextWrapping="Wrap"
+                                             VerticalScrollBarVisibility="Auto"/>
+
+                                    <Button Content="Exportar Timeline a CSV"
+                                            Margin="0,14,0,0"
+                                            Click="OnExportTimelineCsvClick"
+                                            Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                            Background="#1976D2"
+                                            Foreground="#FFFFFF"
+                                            Padding="12,8"/>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="🥛 Producción Lechera">
+                            <Grid Margin="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="350"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Producción Lechera"
+                                              FontSize="18"
+                                              FontWeight="SemiBold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Registre los ordeños diarios de sus vacas lecheras."
+                                              Margin="0,6,0,0"
+                                              FontSize="12"
+                                              Foreground="#666"/>
+
+                                    <Separator Margin="0,12,0,12"/>
+
+                                    <TextBlock Text="Animal Lechero" Margin="0,10,0,4" Foreground="#333"/>
+                                    <ComboBox x:Name="MilkProductionAnimalComboBox"
+                                              DisplayMemberPath="DisplayName"
+                                              SelectionChanged="OnMilkProductionAnimalSelectionChanged"/>
+
+                                    <TextBlock Text="Registros (ordenado por fecha)" Margin="0,10,0,4" Foreground="#333"/>
+                                    <ListBox x:Name="MilkProductionRecordsListBox"
+                                             Height="440"
+                                             SelectionChanged="OnMilkProductionRecordSelectionChanged">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock>
+                                                    <TextBlock.Text>
+                                                        <MultiBinding StringFormat="{}{0:dd/MM/yyyy} - {1} lts ({2})">
+                                                            <Binding Path="MilkDate" />
+                                                            <Binding Path="Liters" />
+                                                            <Binding Path="Quality" />
+                                                        </MultiBinding>
+                                                    </TextBlock.Text>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="16,0,0,0">
+                                    <TextBlock Text="Registro de Ordeño"
+                                              FontSize="18"
+                                              FontWeight="SemiBold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Fecha" Margin="0,16,0,4" Foreground="#333"/>
+                                    <DatePicker x:Name="MilkProductionDatePicker"
+                                               SelectedDateChanged="OnMilkProductionDatePickerChanged"/>
+
+                                    <TextBlock Text="Hora del Ordeño (opcional)" Margin="0,12,0,4" Foreground="#333"/>
+                                    <TextBox x:Name="MilkProductionTimeTextBox"/>
+
+                                    <TextBlock Text="Litros Producidos" Margin="0,12,0,4" Foreground="#333"/>
+                                    <TextBox x:Name="MilkProductionLitersTextBox"/>
+
+                                    <TextBlock Text="Calidad de la Leche" Margin="0,12,0,4" Foreground="#333"/>
+                                    <ComboBox x:Name="MilkProductionQualityComboBox">
+                                        <ComboBoxItem>Normal</ComboBoxItem>
+                                        <ComboBoxItem>Baja</ComboBoxItem>
+                                        <ComboBoxItem>Excelente</ComboBoxItem>
+                                    </ComboBox>
+
+                                    <TextBlock Text="Observaciones" Margin="0,12,0,4" Foreground="#333"/>
+                                    <TextBox x:Name="MilkProductionNotesTextBox"
+                                             Height="60"
+                                             TextWrapping="Wrap"
+                                             VerticalScrollBarVisibility="Auto"/>
+
+                                    <TextBlock Text="Costo del Ordeño" Margin="0,12,0,4" Foreground="#333"/>
+                                    <TextBox x:Name="MilkProductionOrdeoCostTextBox"/>
+
+                                    <TextBlock Text="Precio por Litro (opcional)" Margin="0,12,0,4" Foreground="#333"/>
+                                    <TextBox x:Name="MilkProductionPricePerLiterTextBox"/>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0" Height="40">
+                                        <Button Content="✅ Crear Registro"
+                                                Click="OnCreateMilkProductionClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#10B981"
+                                                Foreground="#FFFFFF"
+                                                Padding="12,8"
+                                                Margin="0,0,8,0"/>
+
+                                        <Button Content="✏️ Actualizar"
+                                                Click="OnUpdateMilkProductionClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#3B82F6"
+                                                Foreground="#FFFFFF"
+                                                Padding="12,8"
+                                                Margin="0,0,8,0"/>
+
+                                        <Button Content="❌ Eliminar"
+                                                Click="OnDeleteMilkProductionClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#EF4444"
+                                                Foreground="#FFFFFF"
+                                                Padding="12,8"
+                                                Margin="0,0,8,0"/>
+
+                                        <Button Content="🗑️ Limpiar"
+                                                Click="OnClearMilkProductionFormClick"
+                                                Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                Background="#9CA3AF"
+                                                Foreground="#FFFFFF"
+                                                Padding="12,8"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="🥩 Producción Carne">
+                            <Grid Margin="8">
+                                <StackPanel>
+                                    <TextBlock Text="🥩 Producción de Carne"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#D32F2F"/>
+
+                                    <TextBlock Text="Gestiona tu ganado de engorde y producción de carne"
+                                              Margin="0,8,0,0"
+                                              FontSize="14"
+                                              Foreground="#666"/>
+
+                                    <Border Background="#FFEBEE" 
+                                            CornerRadius="8" 
+                                            Padding="24" 
+                                            Margin="0,24,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="🚧 Módulo en Desarrollo"
+                                                      FontSize="18"
+                                                      FontWeight="Bold"
+                                                      Foreground="#D32F2F"
+                                                      HorizontalAlignment="Center"/>
+                                            
+                                            <TextBlock Text="Este módulo permitirá:"
+                                                      Margin="0,16,0,8"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#333"/>
+                                            
+                                            <TextBlock Margin="16,0,0,0" Foreground="#555">
+                                                • Registrar peso periódico del ganado<LineBreak/>
+                                                • Calcular ganancia de peso diaria/semanal<LineBreak/>
+                                                • Controlar costos de alimentación<LineBreak/>
+                                                • Proyectar fecha óptima de venta<LineBreak/>
+                                                • Registrar ventas y ganancias<LineBreak/>
+                                            </TextBlock>
+
+                                            <Separator Margin="0,16,0,16"/>
+
+                                            <TextBlock Text="📊 Vista actual de animales tipo CARNE:"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#333"
+                                                      Margin="0,0,0,12"/>
+                                            
+                                            <TextBlock x:Name="CarneAnimalsCountTextBlock"
+                                                      Text="Cargando..."
+                                                      FontSize="14"
+                                                      Foreground="#666"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="🐄 Levante/Desarrollo">
+                            <Grid Margin="8">
+                                <StackPanel>
+                                    <TextBlock Text="🐄 Levante y Desarrollo"
+                                              FontSize="22"
+                                              FontWeight="Bold"
+                                              Foreground="#388E3C"/>
+
+                                    <TextBlock Text="Monitorea el crecimiento y desarrollo de tus animales jóvenes"
+                                              Margin="0,8,0,0"
+                                              FontSize="14"
+                                              Foreground="#666"/>
+
+                                    <Border Background="#E8F5E9" 
+                                            CornerRadius="8" 
+                                            Padding="24" 
+                                            Margin="0,24,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="🚧 Módulo en Desarrollo"
+                                                      FontSize="18"
+                                                      FontWeight="Bold"
+                                                      Foreground="#388E3C"
+                                                      HorizontalAlignment="Center"/>
+                                            
+                                            <TextBlock Text="Este módulo permitirá:"
+                                                      Margin="0,16,0,8"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#333"/>
+                                            
+                                            <TextBlock Margin="16,0,0,0" Foreground="#555">
+                                                • Seguimiento de peso por edad<LineBreak/>
+                                                • Control de vacunación y desparasitación<LineBreak/>
+                                                • Evaluación de crecimiento vs. estándares<LineBreak/>
+                                                • Registro de destete y transiciones<LineBreak/>
+                                                • Proyección de punto de madurez<LineBreak/>
+                                            </TextBlock>
+
+                                            <Separator Margin="0,16,0,16"/>
+
+                                            <TextBlock Text="📊 Vista actual de animales tipo LEVANTE:"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#333"
+                                                      Margin="0,0,0,12"/>
+                                            
+                                            <TextBlock x:Name="LevanteAnimalsCountTextBlock"
+                                                      Text="Cargando..."
+                                                      FontSize="14"
+                                                      Foreground="#666"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Reportes">
+                            <Grid Margin="8">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0">
+                                    <TextBlock Text="Reportes y Consultas"
+                                              FontSize="18"
+                                              FontWeight="SemiBold"
+                                              Foreground="#111"/>
+
+                                    <TextBlock Text="Seleccione el tipo de reporte y los parametros necesarios."
+                                              Margin="0,6,0,0"
+                                              FontSize="13"
+                                              Foreground="#666"/>
+
+                                    <Separator Margin="0,12,0,12"/>
+
+                                    <!-- Reporte Stock por Finca -->
+                                    <Border Background="#F5F5F5" 
+                                            Padding="12" 
+                                            CornerRadius="6" 
+                                            Margin="0,0,0,12">
+                                        <StackPanel>
+                                            <TextBlock Text="Stock de Ganado por Finca"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#000"/>
+                                            <TextBlock Text="Finca" Margin="0,8,0,4" Foreground="#333"/>
+                                            <ComboBox x:Name="ReportStockFarmComboBox"
+                                                     DisplayMemberPath="Name"
+                                                     Width="300"
+                                                     HorizontalAlignment="Left"/>
+                                            <Button Content="Generar Reporte de Stock"
+                                                   Margin="0,10,0,0"
+                                                   Click="OnGenerateStockReportClick"
+                                                   Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                   Background="#FFD700"
+                                                   Foreground="#000000"
+                                                   Padding="12,8"
+                                                   HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Reporte Eventos Recientes -->
+                                    <Border Background="#F5F5F5" 
+                                            Padding="12" 
+                                            CornerRadius="6" 
+                                            Margin="0,0,0,12">
+                                        <StackPanel>
+                                            <TextBlock Text="Eventos Recientes"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#000"/>
+                                            <TextBlock Text="Finca" Margin="0,8,0,4" Foreground="#333"/>
+                                            <ComboBox x:Name="ReportEventsFarmComboBox"
+                                                     DisplayMemberPath="Name"
+                                                     Width="300"
+                                                     HorizontalAlignment="Left"/>
+                                            <TextBlock Text="Dias a consultar" Margin="0,8,0,4" Foreground="#333"/>
+                                            <TextBox x:Name="ReportEventsDaysTextBox" 
+                                                    Text="30" 
+                                                    Width="100"
+                                                    HorizontalAlignment="Left"/>
+                                            <Button Content="Generar Reporte de Eventos"
+                                                   Margin="0,10,0,0"
+                                                   Click="OnGenerateEventsReportClick"
+                                                   Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                   Background="#FFD700"
+                                                   Foreground="#000000"
+                                                   Padding="12,8"
+                                                   HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Listas Especializadas -->
+                                    <Border Background="#F5F5F5" 
+                                            Padding="12" 
+                                            CornerRadius="6">
+                                        <StackPanel>
+                                            <TextBlock Text="Listas Especializadas por Estado"
+                                                      FontWeight="SemiBold"
+                                                      Foreground="#000"/>
+                                            <TextBlock Text="Finca" Margin="0,8,0,4" Foreground="#333"/>
+                                            <ComboBox x:Name="ReportStatusFarmComboBox"
+                                                     DisplayMemberPath="Name"
+                                                     Width="300"
+                                                     HorizontalAlignment="Left"/>
+                                            <TextBlock Text="Estado" Margin="0,8,0,4" Foreground="#333"/>
+                                            <ComboBox x:Name="ReportStatusComboBox"
+                                                     Width="300"
+                                                     HorizontalAlignment="Left">
+                                                <ComboBoxItem>activo</ComboBoxItem>
+                                                <ComboBoxItem>vendido</ComboBoxItem>
+                                                <ComboBoxItem>sacrificado</ComboBoxItem>
+                                                <ComboBoxItem>en_pausa</ComboBoxItem>
+                                            </ComboBox>
+                                            <Button Content="Generar Lista por Estado"
+                                                   Margin="0,10,0,0"
+                                                   Click="OnGenerateStatusReportClick"
+                                                   Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                   Background="#FFD700"
+                                                   Foreground="#000000"
+                                                   Padding="12,8"
+                                                   HorizontalAlignment="Left"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Area de Resultados -->
+                                <Border Grid.Row="1" 
+                                        Background="White" 
+                                        BorderBrush="#DDD" 
+                                        BorderThickness="1" 
+                                        CornerRadius="6" 
+                                        Padding="12"
+                                        Margin="0,12,0,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                                            <Button Content="Exportar resultado a CSV"
+                                                    Click="OnExportReportCsvClick"
+                                                    Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                    Background="#1976D2"
+                                                    Foreground="#FFFFFF"
+                                                    Padding="10,8"
+                                                    Margin="0,0,10,0"/>
+
+                                            <TextBox x:Name="ReportSearchTextBox"
+                                                     Width="220"
+                                                     VerticalAlignment="Center"
+                                                     ToolTip="Buscar texto en el reporte"/>
+
+                                            <Button Content="Buscar en reporte"
+                                                    Click="OnSearchInReportClick"
+                                                    Style="{StaticResource MahApps.Styles.Button.Flat}"
+                                                    Padding="10,8"
+                                                    Margin="10,0,0,0"/>
+                                        </StackPanel>
+
+                                        <TextBlock Grid.Row="1"
+                                                  x:Name="ReportChartTextBlock"
+                                                  Margin="0,10,0,10"
+                                                  FontFamily="Consolas"
+                                                  FontSize="12"
+                                                  Foreground="#555"
+                                                  Text="Visualizacion simple aparecera aqui."/>
+
+                                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                                            <TextBlock x:Name="ReportResultsTextBlock"
+                                                      FontFamily="Consolas"
+                                                      FontSize="12"
+                                                      Foreground="#333"
+                                                      Text="Los resultados apareceran aqui..."
+                                                      TextWrapping="Wrap"/>
+                                        </ScrollViewer>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Border>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</mah:MetroWindow>

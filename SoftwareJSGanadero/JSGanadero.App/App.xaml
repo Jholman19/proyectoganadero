@@ -1,0 +1,24 @@
+﻿<Application x:Class="JSGanadero.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- MahApps -->
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Amber.xaml" />
+                <!-- Tema Hacienda Sinaí -->
+                <ResourceDictionary Source="Themes/HaciendaSinai.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <!-- Colores personalizados Hacienda Sinaí - Dorado y Negro -->
+            <Color x:Key="AccentColor">#FFD700</Color>
+            <Color x:Key="PrimaryDark">#000000</Color>
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#FFD700"/>
+            <SolidColorBrush x:Key="DarkBrush" Color="#000000"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,29 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.iml
+
+# Dependencies
+.nuget/
+packages/
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+jsganadero.db
